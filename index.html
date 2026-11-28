@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prem Rokaya – Data Analyst &amp; Data Scientist</title>
+<meta name="description" content="Prem Rokaya — Data Analyst and Data Scientist portfolio: SQL, Python, statistics, machine learning and data visualization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: modern, confident, recruiter-friendly.
+   IDEA: a data product landing page; the person is the headline metric.
+   PICTURE: Prem's photo as the full background of the profile section.
+   COLOUR and TYPE: black, white, sky blue; Plus Jakarta Sans 800 + Inter.
+   LAYOUT: black hero, white content bands, sky-blue contact band. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f5f7fa);--mute:light-dark(#52606d,#a3b1bf);--line:light-dark(#e3eaf0,#22282e);--acc:light-dark(#0ea5e9,#38bdf8);--card:light-dark(#f5fbff,#111418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:28px}
+h3{font-size:24px;font-weight:800}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.88);color:#fff;backdrop-filter:blur(10px);border-bottom:1px solid #1f2933}
+nav a{color:#a3b1bf!important}nav a:hover{color:#38bdf8!important}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:"Plus Jakarta Sans";font-weight:800;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;color:var(--mute);padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+header.band{position:relative;overflow:hidden;--bg:#0a0a0a;--ink:#ffffff;--mute:#d0dae3;color:#fff;background:#0a0a0a url(prem.jpg) center 28%/cover no-repeat}
+header.band::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,.1) 0%,rgba(10,10,10,.25) 45%,rgba(10,10,10,.55) 100%),linear-gradient(to right,rgba(10,10,10,.78),rgba(10,10,10,.1) 60%)}
+.hero{position:relative;z-index:1;min-height:min(92vh,860px);display:grid;grid-template-columns:minmax(0,1fr);align-items:end}
+.hero .txt{max-width:720px;padding-bottom:clamp(36px,5vw,64px);text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.hero h1{font-size:clamp(56px,9vw,120px)}
+.hero h1 span{color:#38bdf8}
+.role{font-size:clamp(18px,2vw,22px);font-weight:600;margin:14px 0 18px}
+.lead{max-width:56ch;color:var(--mute);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:2px solid var(--ink);font-weight:600;text-decoration:none;border-radius:999px}
+.btn.p{background:#38bdf8;border-color:#38bdf8;color:#0a0a0a}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.facts div{padding:22px 18px 22px 0;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts strong{display:block;font-family:"Plus Jakarta Sans";font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--acc)}
+.facts span{color:var(--mute);font-size:14.5px}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -16px rgba(14,165,233,.25);padding:26px;transition:transform .2s,border-color .2s;display:flex;flex-direction:column;gap:12px}
+.proj .tag{font-size:14px;font-weight:600;color:var(--acc)}
+.proj p{margin:0;color:var(--mute)}
+.proj ul{margin:0;padding-left:18px}
+.proj li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chips span{font-size:13.5px;padding:4px 12px;border:1px solid light-dark(#bae6fd,#0c4a6e);border-radius:99px;background:light-dark(#f0f9ff,#082f49);color:light-dark(#075985,#bae6fd)}
+.metric{display:flex;gap:18px;flex-wrap:wrap}
+.metric div{font-family:"Plus Jakarta Sans";color:var(--acc);font-weight:800;font-size:34px;line-height:1}
+.metric small{display:block;font-family:Inter;font-weight:500;font-size:13px;color:var(--mute)}
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:2px solid var(--acc)}
+.job time{color:var(--mute);font-weight:500;white-space:nowrap}
+.job h3 small{display:block;font-family:Inter;font-weight:500;font-size:16px;color:var(--mute);margin-top:6px}
+.job ul{margin:12px 0 0;padding-left:18px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px}
+.skills h3{font-size:20px;margin-bottom:10px;padding-bottom:8px;border-bottom:3px solid var(--acc);display:inline-block}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.edu div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.edu p{margin:6px 0;color:var(--mute)}
+.contact{background:#38bdf8;color:#0a0a0a}
+.contact h2{color:#0a0a0a}
+.contact p{max-width:60ch;font-size:18px}
+.contact .btn{border-color:#0a0a0a;color:#0a0a0a}
+.contact .btn.p{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.mail{font-weight:600;font-size:18px;margin-top:18px}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:900px){.projects{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}header.band{background-size:cover;background-position:center 15%;padding-top:340px}header.band::before{background:linear-gradient(to bottom,rgba(10,10,10,0) 0%,rgba(10,10,10,.15) 260px,rgba(10,10,10,.55) 420px,rgba(10,10,10,.6) 100%)}}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.job{grid-template-columns:minmax(0,1fr);gap:6px}.edu{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:4px 16px}nav b{width:100%}}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.flow li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#38bdf8;color:#0a0a0a;font-weight:700;margin-bottom:12px}
+.flow b{display:block;font-family:"Plus Jakarta Sans";font-size:20px;margin-bottom:6px}
+.flow span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+.proj:hover{transform:translateY(-4px);border-color:var(--acc)}
+@media(prefers-reduced-motion:no-preference){@keyframes fade{from{opacity:0;transform:scale(1.03)}}.btn{transition:transform .15s}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Prem Rokaya</b><a href="#process">Approach</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div class="txt">
+    <h1>Prem<br><span>Rokaya</span></h1>
+    <p class="role">Data Analyst · Data Scientist · Machine Learning</p>
+    <p class="lead">I find the story in data and build models that predict what happens next. M.S. Data Analytics candidate at Webster University (May 2027), working across SQL, Python, statistics and machine learning — from cleaning messy data to explaining results to decision-makers. Open to relocation, with a preference for Texas.</p>
+    <div class="btns">
+      <a class="btn p" href="Prem_Rokaya_Resume.pdf">Download resume</a>
+      <a class="btn" href="https://github.com/premrokaya">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/premrokaya">LinkedIn</a>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap facts">
+  <div><strong>3.88</strong><span>Undergraduate GPA, out of 4.00</span></div>
+  <div><strong>#1</strong><span>Ranked in B.E. Information Technology program</span></div>
+  <div><strong>86%</strong><span>Accuracy on both featured ML models</span></div>
+  <div><strong>1</strong><span>Research paper submitted</span></div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <h2>How I work with data</h2>
+  <ol class="flow">
+    <li><b>Collect</b><span>SQL queries, APIs and web scraping with validation built in.</span></li>
+    <li><b>Clean</b><span>Pandas and NumPy to fix gaps, outliers and messy formats.</span></li>
+    <li><b>Explore</b><span>Statistics and visual EDA to find trends and test hypotheses.</span></li>
+    <li><b>Model</b><span>Regression, classification, time series and deep learning, properly validated.</span></li>
+    <li><b>Communicate</b><span>Dashboards and clear visuals that turn results into decisions.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Featured projects</h2>
+  <div class="projects">
+    <article class="proj">
+      <span class="tag">Research · Machine learning</span>
+      <h3>FedRisk: federated learning for student dropout prediction</h3>
+      <p>A privacy-preserving system that lets 10 districts jointly train one dropout-prediction model without sharing sensitive student data.</p>
+      <div class="metric"><div>86%<small>accuracy</small></div><div>0.81<small>F1-score</small></div></div>
+      <ul>
+        <li>Combined FedProx, adaptive differential privacy and a Bi-GRU behavior model in one modular pipeline.</li>
+        <li>Built the evaluation framework and ground-truth set, benchmarked on OULAD against published baselines.</li>
+      </ul>
+      <div class="chips"><span>Python</span><span>PyTorch</span><span>Federated Learning</span><span>Differential Privacy</span></div>
+    </article>
+    <article class="proj">
+      <span class="tag">Deep learning · Computer vision</span>
+      <h3>Skin disease classification</h3>
+      <p>An end-to-end image classifier using transfer learning on VGG16 to identify skin conditions.</p>
+      <div class="metric"><div>86%<small>accuracy</small></div></div>
+      <ul>
+        <li>Validated with precision, recall, F1 and confusion matrices.</li>
+        <li>Automated evaluation reports and explained results to non-technical stakeholders.</li>
+      </ul>
+      <div class="chips"><span>TensorFlow / Keras</span><span>CNN</span><span>scikit-learn</span><span>Matplotlib</span></div>
+    </article>
+    <article class="proj">
+      <span class="tag">Analytics · Data engineering</span>
+      <h3>Dashboards and data-collection pipelines</h3>
+      <p>Professional work at Smart Solution Technology: dashboards for leadership and automated, validated data collection.</p>
+      <ul>
+        <li>Interactive Plotly dashboards and analysis notebooks used by leadership for decisions.</li>
+        <li>Selenium and BeautifulSoup scrapers with custom validation scripts that cut manual data checks.</li>
+        <li>Full-stack Flask analytics apps delivered end to end in Agile sprints.</li>
+      </ul>
+      <div class="chips"><span>Pandas</span><span>Plotly</span><span>Selenium</span><span>Flask</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="job"><time>Jan 2024 – Jul 2024</time><div>
+    <h3>Python Developer<small>Smart Solution Technology · Kathmandu, Nepal</small></h3>
+    <ul>
+      <li>Built interactive dashboards and analysis notebooks with Pandas, NumPy and Plotly that turned complex datasets into insights for leadership.</li>
+      <li>Automated data collection with Selenium and BeautifulSoup and wrote validation scripts, improving data quality.</li>
+      <li>Delivered full-stack analytics projects (Flask, ML models, dashboards), translating stakeholder requirements into technical specs.</li>
+      <li>Refactored code into modular, Git-versioned, documented Python components.</li>
+    </ul>
+  </div></div>
+  <div class="job"><time>Oct 2023 – Jul 2024</time><div>
+    <h3>Lecturer<small>Cosmos College &amp; Universal Engineering College · Lalitpur, Nepal</small></h3>
+    <ul>
+      <li>Taught Data Structures &amp; Algorithms, Software Engineering, Computer Networks and Numerical Methods.</li>
+      <li>Mentored 3rd- and 4th-year capstone teams on project planning, code review and technical documentation.</li>
+    </ul>
+  </div></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills" id="skillgrid"></div>
+</div></section>
+
+<section class="band" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <div><h3>Webster University</h3><p>M.S., Data Analytics · St. Louis, MO · Expected May 2027</p><p>Machine Learning, Database &amp; Data Warehousing, Big Data, Time Series Analysis, Data Visualization</p></div>
+    <div><h3>Pokhara University</h3><p>B.E., Information Technology · Nepal · 2023</p><p>GPA 3.88/4.00 · University Topper (ranked #1 in program) · Dean's List</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p>I'm looking for Data Analyst and Data Scientist roles in the US — especially in Texas. I'd love to hear about your team.</p>
+  <div class="btns">
+    <a class="btn p" href="mailto:erpremrokaya@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/premrokaya">LinkedIn</a>
+    <a class="btn" href="https://github.com/premrokaya">GitHub</a>
+  </div>
+  <p class="mail">erpremrokaya@gmail.com · (737) 333-4200</p>
+</div></section>
+
+<footer>© 2026 Prem Rokaya</footer>
+
+<script>
+{
+const skills=[
+ ["Languages & databases",["Python","SQL","R","PostgreSQL","Java","PHP"]],
+ ["Statistics & analysis",["Hypothesis testing","Regression","Time series","EDA","Feature engineering"]],
+ ["Machine learning",["scikit-learn","TensorFlow","Keras","PyTorch","NLP","CNNs","Federated Learning"]],
+ ["Visualization",["Power BI","Tableau","Excel","Plotly","Matplotlib","Seaborn"]],
+ ["Data engineering & cloud",["Pandas","NumPy","Apache Spark","ETL pipelines","Selenium","BigQuery","Google Cloud","AWS"]],
+ ["Tools & practices",["Git","Flask","Django","Unit testing","Agile/Scrum"]]
+];
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.getElementById("skillgrid").innerHTML=skills.map(([h,l])=>`<div><h3>${esc(h)}</h3><div class="chips">${l.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("");
+
+
+}
+</script>
+</body>
+</html>
